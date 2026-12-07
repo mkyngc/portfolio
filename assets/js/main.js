@@ -148,7 +148,7 @@ if (themeBtn) themeBtn.onclick = () => { const t = document.documentElement.data
 setThemeUi();
 
 
-/* ===== Extra polish: typed role, stats counters, photo tilt, back-to-top, nav on scroll ===== */
+/* ===== Extra polish: typed role, photo tilt, back-to-top, nav on scroll ===== */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -178,30 +178,6 @@ setThemeUi();
     let i = 0;
     const tick = () => { role.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 55); else setTimeout(() => role.classList.remove('typing'), 1800); };
     setTimeout(tick, 650);
-  }
-
-  /* stats strip under the buttons: counts come from the real data */
-  const cta = $('.hero .cta');
-  if (cta) {
-    const stats = [
-      [D.projects.filter(p => p.status === 'Published').length, 'Projects'],
-      [D.certs.filter(c => c.visible === 'Visible').length, 'Certificates'],
-      [D.skills.length, 'Skills']
-    ].filter(s => s[0] > 0);
-    if (stats.length) {
-      const el = document.createElement('div'); el.className = 'stats';
-      el.innerHTML = stats.map(s => `<div><b data-n="${s[0]}">${reduce ? s[0] : 0}</b><span>${s[1]}</span></div>`).join('');
-      cta.after(el);
-      if (!reduce) {
-        const t0 = performance.now() + 900, dur = 1400;
-        const step = now => {
-          const k = Math.min(Math.max((now - t0) / dur, 0), 1), e = 1 - Math.pow(1 - k, 3);
-          $$('.stats b', el).forEach(b => b.textContent = Math.round(+b.dataset.n * e));
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }
-    }
   }
 
   /* gentle 3D tilt on the photo (desktop pointers only) */
