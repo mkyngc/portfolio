@@ -55,8 +55,6 @@ function renderProfile() {
   const tl = rows => rows.map(r => `<li><strong>${esc(r[0])}</strong><small>${esc(r[1] || '')}${r[2] ? ' \u00b7 ' + esc(r[2]) : ''}</small></li>`).join('');
   if ($('#aEdu')) $('#aEdu').innerHTML = tl(parseRows(P.education));
   if ($('#aExp')) $('#aExp').innerHTML = tl(parseRows(P.experience));
-  const aResume = $('#aResume');
-  if (aResume) { if (P.resume) { aResume.href = P.resume; aResume.download = P.resumeName || 'resume.pdf'; } else aResume.addEventListener('click', e => { e.preventDefault(); toast('No resume has been uploaded yet.', 'err'); }); }
   const soc = Object.entries(P.socials).filter(([, v]) => v).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener" aria-label="${k}"><i class="${ICONS[k] || 'fa-solid fa-link'}"></i></a>`).join('');
   if ($('#hSocials')) $('#hSocials').innerHTML = soc;
   if ($('#cSocials')) $('#cSocials').innerHTML = soc;
