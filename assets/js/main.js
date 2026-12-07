@@ -48,6 +48,75 @@ function renderProfile() {
   const AVATAR = '<svg viewBox="0 0 200 240" aria-hidden="true" style="width:100%;height:100%"><circle cx="100" cy="88" r="46" fill="#4A6958" opacity=".55"/><path d="M20 240c4-62 34-92 80-92s76 30 80 92z" fill="#4A6958" opacity=".55"/></svg>';
   const photo = P.photo ? `<img src="${esc(P.photo)}" alt="${esc(P.name)}">` : AVATAR;
   if ($('#hPhoto')) $('#hPhoto').innerHTML = photo;
+  // breakout portrait: the head overlaps the frame. Uses "<photo>-cutout.png" if one exists next to the photo,
+  // otherwise removes a plain studio background automatically in the browser (works with any newly uploaded photo).
+  if ($('#hPhoto') && P.photo) {
+    const applyCut = (src) => {
+      const box = $('#hPhoto'), im = box.querySelector('img');
+      if (!im) return;
+      im.src = src;
+      const st = box.closest('.stage'); if (st) st.classList.add('cut');
+    };
+    const autoCutout = (src) => new Promise((resolve) => {
+      const img = new Image();
+      img.onerror = () => resolve(null);
+      img.onload = () => {
+        try {
+          const MAXW = 720, sc = Math.min(1, MAXW / img.naturalWidth);
+          const w = Math.round(img.naturalWidth * sc), h = Math.round(img.naturalHeight * sc);
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          const cx = cv.getContext('2d', { willReadFrequently: true });
+          cx.drawImage(img, 0, 0, w, h);
+          const id = cx.getImageData(0, 0, w, h), d = id.data;
+          // background colour = average of the four corner patches; they must agree (plain backdrop)
+          const patch = (x0, y0) => { let r = 0, g = 0, b = 0, n = 0;
+            for (let y = y0; y < y0 + 8; y++) for (let x = x0; x < x0 + 8; x++) { const i = (y * w + x) * 4; r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+            return [r / n, g / n, b / n]; };
+          const cs = [patch(0, 0), patch(w - 8, 0), patch(0, Math.round(h * .45)), patch(w - 8, Math.round(h * .45))];
+          const bg = [0, 1, 2].map(k => cs.reduce((t, c) => t + c[k], 0) / cs.length);
+          const dist = (c) => Math.hypot(c[0] - bg[0], c[1] - bg[1], c[2] - bg[2]);
+          if (cs.some(c => dist(c) > 28)) return resolve(null);   // busy / uneven background: keep the normal frame
+          const TOL = 44, isBg = new Uint8Array(w * h), seen = new Uint8Array(w * h), stack = [];
+          const near = (p) => { const i = p * 4; return Math.hypot(d[i] - bg[0], d[i + 1] - bg[1], d[i + 2] - bg[2]) < TOL; };
+          const push = (x, y) => { const p = y * w + x; if (!seen[p] && near(p)) { seen[p] = 1; stack.push(p); } };
+          const limit = Math.round(h * .6);                      // seed from top + upper sides only (the shirt reaches the bottom edge)
+          for (let x = 0; x < w; x++) push(x, 0);
+          for (let y = 0; y < limit; y++) { push(0, y); push(w - 1, y); }
+          while (stack.length) {
+            const p = stack.pop(); isBg[p] = 1;
+            const x = p % w, y = (p - x) / w;
+            if (x > 0) push(x - 1, y); if (x < w - 1) push(x + 1, y);
+            if (y > 0) push(x, y - 1); if (y < h - 1) push(x, y + 1);
+          }
+          let cnt = 0; for (let p = 0; p < w * h; p++) cnt += isBg[p];
+          const frac = cnt / (w * h);
+          if (frac < .12 || frac > .85) return resolve(null);    // nothing sensible to cut
+          // erode the subject by 2px to drop the white fringe, then feather the edge
+          let a = new Float32Array(w * h); for (let p = 0; p < w * h; p++) a[p] = isBg[p] ? 0 : 1;
+          for (let it = 0; it < 2; it++) {
+            const o = new Float32Array(a);
+            for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const p = y * w + x;
+              if (a[p] && (!a[p - 1] || !a[p + 1] || !a[p - w] || !a[p + w])) o[p] = 0; }
+            a = o;
+          }
+          for (let it = 0; it < 2; it++) {
+            const o = new Float32Array(a);
+            for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const p = y * w + x;
+              o[p] = (a[p] * 4 + a[p - 1] + a[p + 1] + a[p - w] + a[p + w]) / 8; }
+            a = o;
+          }
+          for (let p = 0; p < w * h; p++) d[p * 4 + 3] = Math.max(0, Math.min(255, Math.round((a[p] - .25) / .5 * 255)));
+          cx.putImageData(id, 0, 0);
+          resolve(cv.toDataURL('image/png'));
+        } catch (e) { resolve(null); }                            // e.g. cross-origin photo: keep the normal frame
+      };
+      img.src = src;
+    });
+    const cutSrc = /^data:/i.test(P.photo) ? '' : String(P.photo).replace(/\.[a-z0-9]+(\?.*)?$/i, '-cutout.png');
+    const tryAuto = () => autoCutout(P.photo).then(u => { if (u) applyCut(u); });
+    if (cutSrc) { const probe = new Image(); probe.onload = () => applyCut(cutSrc); probe.onerror = tryAuto; probe.src = cutSrc; }
+    else tryAuto();
+  }
   if ($('#aPhoto')) $('#aPhoto').innerHTML = P.aboutPhoto ? `<img src="${esc(P.aboutPhoto)}" alt="${esc(P.name)}">` : photo;
   if ($('#aBio')) { const b = $('#aBio'); b.style.whiteSpace = 'pre-line'; b.textContent = String(P.bio || '').replace(/\r\n?/g, '\n').trim().replace(/\n{3,}/g, '\n\n'); } // keeps the paragraphs and line breaks as typed in the dashboard
   if ($('#aInt')) $('#aInt').textContent = P.interests;
