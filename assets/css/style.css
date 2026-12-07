@@ -487,3 +487,7 @@ footer .fa-heart,[data-theme=dark] footer .fa-heart{color:#86AD92}
 [data-theme=dark] .btn.ghost,[data-theme=dark] .hero .cta .btn.ghost{border-color:rgba(201,220,203,.6);background:rgba(27,41,34,.35)}
 /* footer: forest green like light mode instead of neutral grey */
 [data-theme=dark] footer{background:#121C16;color:#B7C8BA}
+
+/* badge icon: `.stage i` was making this icon absolutely positioned, so it ignored the circle's centering */
+.stage .float .ic i{position:static;display:block;border-radius:0;line-height:1;margin:0}
+.float .ic{display:flex;align-items:center;justify-content:center}
