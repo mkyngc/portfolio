@@ -266,3 +266,69 @@ body[data-page-title]>footer{margin-top:auto;flex-shrink:0}
 /* bigger name on the home hero */
 .hero h1 .nm{font-size:1.3em;line-height:1.05}
 @media(max-width:860px){.hero h1 .nm{font-size:1.2em}}
+
+/* ===== Polish pass: richer look, hover depth, gradient accents ===== */
+::selection{background:var(--rose);color:#fff}
+html{scrollbar-color:var(--rose) transparent}
+
+/* nav: pill-style active link, gradient logo mark, scroll progress line */
+.nav{box-shadow:0 8px 24px rgba(70,35,42,.06)}
+.links a,.links a.active,.links a:hover{border-bottom-color:transparent;border-radius:999px;padding:9px 18px}
+.links a:hover,.links a.active{background:var(--tint)}
+.mark{background:linear-gradient(135deg,var(--rose),var(--deep))}
+@supports(animation-timeline:scroll()){
+ .nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,var(--rose),var(--deep));animation:scrollbar-grow linear both;animation-timeline:scroll(root)}
+ @keyframes scrollbar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* hero: dotted texture, gradient name, glowing status dot, deeper photo shadow */
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(122,63,72,.22) 1.3px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 75%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 75%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1 .nm{background:linear-gradient(95deg,var(--rose) 10%,var(--deep) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.pill .dot{box-shadow:0 0 0 0 rgba(88,178,127,.6);animation:ping 2s ease-out infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(88,178,127,0)}100%{box-shadow:0 0 0 0 rgba(88,178,127,0)}}
+.arch{box-shadow:0 30px 60px rgba(70,35,42,.28)}
+
+/* buttons: soft gradient, lift, arrow nudge */
+.btn{background:linear-gradient(135deg,var(--rose),var(--mauve));box-shadow:0 8px 20px rgba(122,63,72,.22)}
+.btn:hover{box-shadow:0 14px 28px rgba(122,63,72,.3)}
+.btn.ghost,.btn.danger{box-shadow:none}
+.btn i.fa-arrow-right{transition:transform .25s}.btn:hover i.fa-arrow-right{transform:translateX(5px)}
+
+/* section headings get a small accent line */
+section h2::after{content:'';display:block;width:56px;height:4px;border-radius:4px;margin-top:12px;background:linear-gradient(90deg,var(--rose),transparent)}
+
+/* cards: stagger-in on reveal, lift + glow on hover, image zoom */
+.card{transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(min(var(--i,0),5)*80ms),transform .7s cubic-bezier(.2,.7,.2,1) calc(min(var(--i,0),5)*80ms),box-shadow .3s,border-color .3s}
+.card.in:hover,.card[data-reveal].in:hover{transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.proj:hover,.cert:hover{transform:translateY(-8px);border-color:rgba(178,117,124,.55);box-shadow:0 24px 46px rgba(122,63,72,.24)}
+.skcard:hover{border-color:rgba(178,117,124,.55);box-shadow:0 18px 40px rgba(122,63,72,.18)}
+.proj img,.cert img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover img,.cert:hover img{transform:scale(1.05)}
+.tag{border:1px solid rgba(178,117,124,.25)}
+
+/* skills: gradient bars, icon pop */
+.bar{height:8px}
+.bar b{background:linear-gradient(90deg,var(--rose),var(--deep));box-shadow:0 0 10px rgba(178,117,124,.45)}
+.sk i{transition:transform .25s}.sk:hover i{transform:scale(1.2) rotate(-6deg)}
+
+/* about + contact details */
+.about .photo{box-shadow:0 0 0 8px var(--tint),0 26px 50px rgba(70,35,42,.2)}
+.tl li::before{box-shadow:0 0 0 4px rgba(178,117,124,.22)}
+.info i{transition:background .25s,color .25s,transform .25s}.info li:hover i{background:var(--rose);color:#fff;transform:scale(1.1)}
+
+/* footer heart beat */
+footer .fa-heart{color:var(--rose);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+
+/* dark theme versions */
+[data-theme=dark] .hero::before{background-image:radial-gradient(rgba(232,183,189,.13) 1.3px,transparent 1.3px)}
+[data-theme=dark] .arch{box-shadow:0 30px 60px rgba(0,0,0,.6)}
+[data-theme=dark] .nav{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+[data-theme=dark] .btn{box-shadow:0 8px 22px rgba(197,139,145,.2)}
+[data-theme=dark] .proj:hover,[data-theme=dark] .cert:hover,[data-theme=dark] .skcard:hover{border-color:rgba(217,161,168,.5);box-shadow:0 24px 46px rgba(0,0,0,.6),0 0 0 1px rgba(197,139,145,.25)}
+[data-theme=dark] .tag{border-color:rgba(217,161,168,.22)}
+[data-theme=dark] .bar b{box-shadow:0 0 12px rgba(217,161,168,.4)}
+[data-theme=dark] .about .photo{box-shadow:0 0 0 8px #2A2227,0 26px 50px rgba(0,0,0,.55)}
+[data-theme=dark] .tl li::before{box-shadow:0 0 0 4px rgba(197,139,145,.2)}
+[data-theme=dark] .info li:hover i{color:#1B1A1F}
