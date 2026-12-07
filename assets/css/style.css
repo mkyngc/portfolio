@@ -472,22 +472,6 @@ footer .fa-heart,[data-theme=dark] footer .fa-heart{color:#86AD92}
  .dot2{right:-2%}
 }
 
-/* ===== Dark mode parity with light mode (hero) ===== */
-/* decorative circles: visible against the dark gradient, like in light mode */
-[data-theme=dark] .blob{background:linear-gradient(160deg,rgba(134,173,146,.34),rgba(134,173,146,.12))}
-[data-theme=dark] .dot1{background:#6F9580}
-[data-theme=dark] .dot2{background:#86AD92;box-shadow:0 0 22px rgba(134,173,146,.35)}
-[data-theme=dark] .ring{border-color:rgba(201,220,203,.5)}
-/* photo frame: same bright frame + soft glow as the white frame in light mode */
-[data-theme=dark] .arch{border-color:rgba(232,240,230,.9);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(201,220,203,.25),0 0 46px rgba(134,173,146,.22)}
-/* floating badge: lift it off the photo like the light version */
-[data-theme=dark] .float{background:#2A3F33;border:1px solid rgba(201,220,203,.18);box-shadow:0 14px 34px rgba(0,0,0,.55)}
-/* primary button: stronger depth, matching the light button's shadow */
-[data-theme=dark] .btn{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(134,173,146,.25)}
-[data-theme=dark] .btn.ghost,[data-theme=dark] .hero .cta .btn.ghost{border-color:rgba(201,220,203,.6);background:rgba(27,41,34,.35)}
-/* footer: forest green like light mode instead of neutral grey */
-[data-theme=dark] footer{background:#121C16;color:#B7C8BA}
-
 /* badge icon: `.stage i` was making this icon absolutely positioned, so it ignored the circle's centering */
 .stage .float .ic i{position:static;display:block;border-radius:0;line-height:1;margin:0}
 .float .ic{display:flex;align-items:center;justify-content:center}
@@ -496,15 +480,25 @@ footer .fa-heart,[data-theme=dark] footer .fa-heart{color:#86AD92}
 .float .ic{position:relative!important;display:block!important;flex:none!important;aspect-ratio:1;overflow:hidden}
 .stage .float .ic i{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;width:auto!important;height:auto!important;line-height:1!important;display:block!important;border-radius:0!important;animation:none!important}
 
-/* phones: fill the empty space around the photo (tighter gaps, bigger/taller photo) */
+/* ===== Dark mode parity with light mode (hero) ===== */
+[data-theme=dark] .blob{background:linear-gradient(160deg,rgba(134,173,146,.34),rgba(134,173,146,.12))}
+[data-theme=dark] .dot1{background:#6F9580}
+[data-theme=dark] .dot2{background:#86AD92;box-shadow:0 0 22px rgba(134,173,146,.35)}
+[data-theme=dark] .ring{border-color:rgba(201,220,203,.5)}
+[data-theme=dark] .arch{border-color:rgba(232,240,230,.9);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(201,220,203,.25),0 0 46px rgba(134,173,146,.22)}
+[data-theme=dark] .float{background:#2A3F33;border:1px solid rgba(201,220,203,.18);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+[data-theme=dark] .btn{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(134,173,146,.25)}
+[data-theme=dark] .btn.ghost,[data-theme=dark] .hero .cta .btn.ghost{border-color:rgba(201,220,203,.6);background:rgba(27,41,34,.35)}
+[data-theme=dark] footer{background:#121C16;color:#B7C8BA}
+
+/* phones: tighter gaps, photo a bit larger than original but not oversized */
 @media(max-width:600px){
- .hero{padding:24px 0 28px}
- .hero .wrap{gap:10px}
+ .hero{padding:24px 0 36px}
+ .hero .wrap{gap:12px}
  .hero .cta{margin-bottom:0}
- .stage{width:100%;max-width:none;margin:0 auto;aspect-ratio:1/1.28}
- .arch{left:7%;right:7%;top:3%;bottom:3%}
+ .stage{width:100%;max-width:none;margin:0 auto;aspect-ratio:1/1.12}
+ .arch{left:9%;right:5%;top:3%;bottom:4%}
  .blob{left:-8%;top:24%;width:78%}
- .dot1{left:8%;top:0;width:22%}
- .dot2{top:48%}
- .float{bottom:6%}
+ .dot1{left:10%;top:0;width:22%}
+ .float{bottom:8%}
 }
