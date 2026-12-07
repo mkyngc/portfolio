@@ -38,7 +38,7 @@ const Store = (() => {
       { id: uid(), title: 'UI/UX Design Essentials', org: 'Design Institute', date: '2024-07-22', desc: 'User research, wireframing and prototyping fundamentals.', file: '', fileName: '', visible: 'Visible' }
     ],
     messages: [],
-    settings: { title: 'My Portfolio', logoText: 'My Portfolio', seoTitle: 'Your Name – IT Professional & Web Enthusiast', seoDesc: 'Personal portfolio of an IT professional and web enthusiast.', footer: '© 2026 Your Name. All Rights Reserved.', accent: '#B2757C', favicon: '',
+    settings: { title: 'My Portfolio', logoText: 'My Portfolio', seoTitle: 'Your Name – IT Professional & Web Enthusiast', seoDesc: 'Personal portfolio of an IT professional and web enthusiast.', footer: '© 2026 Your Name. All Rights Reserved.', accent: '#D35E36', favicon: '',
       sections: { about: true, projects: true, skills: true, certs: true, contact: true } }
   });
   const draft = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
@@ -73,5 +73,5 @@ function toast(msg, type = 'ok') {
   const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; box.append(t);
   setTimeout(() => t.classList.add('out'), 3200); setTimeout(() => t.remove(), 3600);
 }
-const placeholder = (i = 0) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="${['#F5E8E8', '#EBD3D6', '#F0DFD9'][i % 3]}"/><circle cx="${90 + i * 60}" cy="70" r="70" fill="#C58B91" opacity=".25"/><rect x="40" y="150" width="${200 + i * 30}" height="14" rx="7" fill="#A77B83" opacity=".35"/><rect x="40" y="178" width="140" height="14" rx="7" fill="#A77B83" opacity=".2"/></svg>`);
+const placeholder = (i = 0) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="${['#EADDB6', '#E4E4C6', '#F1D49A'][i % 3]}"/><circle cx="${90 + i * 60}" cy="70" r="70" fill="#416B66" opacity=".25"/><rect x="40" y="150" width="${200 + i * 30}" height="14" rx="7" fill="#646756" opacity=".35"/><rect x="40" y="178" width="140" height="14" rx="7" fill="#646756" opacity=".2"/></svg>`);
 const parseRows = t => String(t || '').split('\n').map(l => l.split('|').map(s => s.trim())).filter(r => r[0]);
