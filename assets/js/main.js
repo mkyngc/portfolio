@@ -144,7 +144,7 @@ renderSettings(); renderProfile(); renderProjects(); renderSkills(); renderCerts
 /* theme toggle (dark is the default) */
 const setThemeUi = () => { const dark = document.documentElement.dataset.theme === 'dark', b = $('#theme'); if (!b) return; b.innerHTML = `<i class="fa-solid fa-${dark ? 'sun' : 'moon'}"></i>`; b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); };
 const themeBtn = $('#theme');
-if (themeBtn) themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('pf_theme', t); } catch {} setThemeUi(); setFavicon(); };
+if (themeBtn) themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('pf_theme_v2', t); } catch {} setThemeUi(); setFavicon(); };
 setThemeUi();
 
 
