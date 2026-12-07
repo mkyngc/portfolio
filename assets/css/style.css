@@ -190,7 +190,7 @@ html[data-theme=dark]{color-scheme:dark;--cream:#141317;--blush:#1E1C22;--white:
 [data-theme=dark] .hero p.tagline,[data-theme=dark] .lead{color:#B9AEB1}
 [data-theme=dark] .socials a{background:var(--tint);color:var(--deep)}
 [data-theme=dark] .socials a:hover{background:var(--rose);color:#1B1A1F}
-[data-theme=dark] .blob{background:#241D22}[data-theme=dark] .dot1{background:#3A2B31}[data-theme=dark] .dot2{background:#C58B91}
+[data-theme=dark] .blob{background:#4A343B}[data-theme=dark] .dot1{background:#5E3E47}[data-theme=dark] .dot2{background:#C58B91}
 [data-theme=dark] .ring{border-color:rgba(217,161,168,.4)}
 [data-theme=dark] .arch{background:linear-gradient(170deg,#2E2429,#1D171B);border-color:rgba(255,255,255,.14)}
 [data-theme=dark] .arch svg circle,[data-theme=dark] .arch svg path{fill:#C58B91;opacity:.4}
