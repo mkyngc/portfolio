@@ -491,3 +491,7 @@ footer .fa-heart,[data-theme=dark] footer .fa-heart{color:#86AD92}
 /* badge icon: `.stage i` was making this icon absolutely positioned, so it ignored the circle's centering */
 .stage .float .ic i{position:static;display:block;border-radius:0;line-height:1;margin:0}
 .float .ic{display:flex;align-items:center;justify-content:center}
+
+/* badge icon: center it absolutely inside the circle (works on every browser, incl. iOS Safari) */
+.float .ic{position:relative!important;display:block!important;flex:none!important;aspect-ratio:1;overflow:hidden}
+.stage .float .ic i{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;width:auto!important;height:auto!important;line-height:1!important;display:block!important;border-radius:0!important;animation:none!important}
