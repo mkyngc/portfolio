@@ -147,3 +147,70 @@ const themeBtn = $('#theme');
 if (themeBtn) themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('pf_theme', t); } catch {} setThemeUi(); setFavicon(); };
 setThemeUi();
 
+
+/* ===== Extra polish: typed role, stats counters, photo tilt, back-to-top, nav on scroll ===== */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav gets a stronger shadow once the page is scrolled */
+  const nav = $('.nav');
+  const onScroll = () => {
+    if (nav) nav.classList.toggle('scrolled', scrollY > 12);
+    if (topBtn) topBtn.classList.toggle('show', scrollY > 420);
+  };
+
+  /* back-to-top button */
+  const topBtn = document.createElement('button');
+  topBtn.className = 'to-top'; topBtn.setAttribute('aria-label', 'Back to top');
+  topBtn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+  topBtn.onclick = () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  document.body.append(topBtn);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* home page only from here */
+  const hero = $('#home'); if (!hero) return;
+
+  /* typed role line */
+  const role = $('#hTitle');
+  if (role && role.textContent.trim() && !reduce) {
+    const full = role.textContent, h = role.offsetHeight;
+    role.style.minHeight = h + 'px'; role.textContent = ''; role.classList.add('typing');
+    let i = 0;
+    const tick = () => { role.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 55); else setTimeout(() => role.classList.remove('typing'), 1800); };
+    setTimeout(tick, 650);
+  }
+
+  /* stats strip under the buttons: counts come from the real data */
+  const cta = $('.hero .cta');
+  if (cta) {
+    const stats = [
+      [D.projects.filter(p => p.status === 'Published').length, 'Projects'],
+      [D.certs.filter(c => c.visible === 'Visible').length, 'Certificates'],
+      [D.skills.length, 'Skills']
+    ].filter(s => s[0] > 0);
+    if (stats.length) {
+      const el = document.createElement('div'); el.className = 'stats';
+      el.innerHTML = stats.map(s => `<div><b data-n="${s[0]}">${reduce ? s[0] : 0}</b><span>${s[1]}</span></div>`).join('');
+      cta.after(el);
+      if (!reduce) {
+        const t0 = performance.now() + 900, dur = 1400;
+        const step = now => {
+          const k = Math.min(Math.max((now - t0) / dur, 0), 1), e = 1 - Math.pow(1 - k, 3);
+          $$('.stats b', el).forEach(b => b.textContent = Math.round(+b.dataset.n * e));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }
+
+  /* gentle 3D tilt on the photo (desktop pointers only) */
+  const stage = $('.stage'), arch = $('.arch');
+  if (stage && arch && !reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      arch.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 6}deg)`;
+    });
+    stage.addEventListener('pointerleave', () => { arch.style.transform = ''; });
+  }
+})();
