@@ -262,3 +262,7 @@ a.c-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(139,74,82,
 body[data-page-title]{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body[data-page-title]>main{flex:1 0 auto}
 body[data-page-title]>footer{margin-top:auto;flex-shrink:0}
+
+/* bigger name on the home hero */
+.hero h1 .nm{font-size:1.3em;line-height:1.05}
+@media(max-width:860px){.hero h1 .nm{font-size:1.2em}}
