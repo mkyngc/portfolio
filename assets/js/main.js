@@ -17,9 +17,9 @@ function showSlide(i) {
 /* favicon: a small generated icon that mirrors the nav "mark", so every page/tab shows it */
 function setFavicon() {
   const letter = (S.logoText || P.name || 'M').trim().charAt(0).toUpperCase() || 'M';
-  const rose = document.documentElement.dataset.theme === 'dark' ? '#F1D49A' : '#2A4343';
+  const rose = document.documentElement.dataset.theme === 'dark' ? '#86AD92' : '#1B2922';
   const dark = document.documentElement.dataset.theme === 'dark';
-  const bg = dark ? '#2A4343' : '#F1D49A';
+  const bg = dark ? '#10190F' : '#C9DCCB';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${rose}"/><text x="32" y="43" font-family="Georgia,serif" font-size="32" font-weight="700" text-anchor="middle" fill="${bg}">${letter}.</text></svg>`;
   let l = document.querySelector('link[rel="icon"][data-auto]');
   if (!l) { l = document.createElement('link'); l.rel = 'icon'; l.dataset.auto = '1'; document.head.appendChild(l); }
@@ -45,7 +45,7 @@ function renderProfile() {
   if ($('#hBadgeSub')) $('#hBadgeSub').textContent = P.badgeText || 'Always learning and growing';
   if ($('#hTitle')) $('#hTitle').textContent = P.title;
   if ($('#hTag')) $('#hTag').textContent = P.tagline;
-  const AVATAR = '<svg viewBox="0 0 200 240" aria-hidden="true" style="width:100%;height:100%"><circle cx="100" cy="88" r="46" fill="#416B66" opacity=".55"/><path d="M20 240c4-62 34-92 80-92s76 30 80 92z" fill="#416B66" opacity=".55"/></svg>';
+  const AVATAR = '<svg viewBox="0 0 200 240" aria-hidden="true" style="width:100%;height:100%"><circle cx="100" cy="88" r="46" fill="#4A6958" opacity=".55"/><path d="M20 240c4-62 34-92 80-92s76 30 80 92z" fill="#4A6958" opacity=".55"/></svg>';
   const photo = P.photo ? `<img src="${esc(P.photo)}" alt="${esc(P.name)}">` : AVATAR;
   if ($('#hPhoto')) $('#hPhoto').innerHTML = photo;
   if ($('#aPhoto')) $('#aPhoto').innerHTML = P.aboutPhoto ? `<img src="${esc(P.aboutPhoto)}" alt="${esc(P.name)}">` : photo;
