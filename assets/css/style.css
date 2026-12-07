@@ -471,3 +471,19 @@ footer .fa-heart,[data-theme=dark] footer .fa-heart{color:#86AD92}
  .float small{font-size:.7rem;line-height:1.3;display:block}
  .dot2{right:-2%}
 }
+
+/* ===== Dark mode parity with light mode (hero) ===== */
+/* decorative circles: visible against the dark gradient, like in light mode */
+[data-theme=dark] .blob{background:linear-gradient(160deg,rgba(134,173,146,.34),rgba(134,173,146,.12))}
+[data-theme=dark] .dot1{background:#6F9580}
+[data-theme=dark] .dot2{background:#86AD92;box-shadow:0 0 22px rgba(134,173,146,.35)}
+[data-theme=dark] .ring{border-color:rgba(201,220,203,.5)}
+/* photo frame: same bright frame + soft glow as the white frame in light mode */
+[data-theme=dark] .arch{border-color:rgba(232,240,230,.9);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(201,220,203,.25),0 0 46px rgba(134,173,146,.22)}
+/* floating badge: lift it off the photo like the light version */
+[data-theme=dark] .float{background:#2A3F33;border:1px solid rgba(201,220,203,.18);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+/* primary button: stronger depth, matching the light button's shadow */
+[data-theme=dark] .btn{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(134,173,146,.25)}
+[data-theme=dark] .btn.ghost,[data-theme=dark] .hero .cta .btn.ghost{border-color:rgba(201,220,203,.6);background:rgba(27,41,34,.35)}
+/* footer: forest green like light mode instead of neutral grey */
+[data-theme=dark] footer{background:#121C16;color:#B7C8BA}
